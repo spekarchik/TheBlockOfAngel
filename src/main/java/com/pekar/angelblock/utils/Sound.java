@@ -59,20 +59,20 @@ public class Sound
     {
         return switch (soundType)
         {
-            case PLANT -> SoundEvents.CROP_PLANTED;
-            case BLOCK_CHANGED -> SoundEvents.STONE_BREAK;
+            case PLANT -> SoundEvents.CROP_PLANTED.value();
+            case BLOCK_CHANGED -> SoundEvents.STONE.breakSound().orElseThrow().value();
             case WATER_PLACED -> SoundEvents.PLAYER_SPLASH_HIGH_SPEED;
             case LAVA_PLACED -> SoundEvents.LAVA_POP;
             case STEAM -> SoundEvents.LAVA_EXTINGUISH;
             case AMETHYST_FOUND -> SoundEvents.NOTE_BLOCK_XYLOPHONE.value();
             case DIAMOND_FOUND -> SoundEvents.NOTE_BLOCK_IRON_XYLOPHONE.value();
-            case ORE_FOUND -> SoundEvents.GRAVEL_PLACE;
+            case ORE_FOUND -> SoundEvents.GRAVEL.placeSound().orElseThrow().value();
             case SCULK_FOUND -> SoundEvents.SCULK_CLICKING;
             case INFESTED_BLOCK -> SoundEvents.SILVERFISH_DEATH;
             case BONEMEAL -> SoundEvents.BONE_MEAL_USE;
-            case RAIL_PLACED -> SoundEvents.METAL_PLACE;
-            case REDSTONE_WIRE_PLACED, STONE_PLACED -> SoundEvents.STONE_PLACE;
-            case WOOD_PLACED -> SoundEvents.WOOD_PLACE;
+            case RAIL_PLACED -> SoundEvents.METAL.placeSound().orElseThrow().value();
+            case REDSTONE_WIRE_PLACED, STONE_PLACED -> SoundEvents.STONE.placeSound().orElseThrow().value();
+            case WOOD_PLACED -> SoundEvents.WOOD.placeSound().orElseThrow().value();
             case RAILS_FOUND -> SoundEvents.ANVIL_LAND;
             default -> null;
         };

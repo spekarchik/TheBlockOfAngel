@@ -1,5 +1,10 @@
 ## 📦 Version 3.15.0
 
+- Now supports Minecraft 26.4
+
+
+## 📦 Version 3.15.0
+
 ### ✨ New
 - Added the **Too Good to Be True** advancement for transforming **Diamond Ore** or **Deepslate Diamond Ore** into **Green Diamond Ore** for the first time.
 

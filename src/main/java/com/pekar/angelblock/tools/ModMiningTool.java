@@ -2,7 +2,6 @@ package com.pekar.angelblock.tools;
 
 import com.pekar.angelblock.tools.properties.IMaterialProperties;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -33,7 +32,7 @@ public abstract class ModMiningTool extends ModTool implements IModToolEnhanceab
     @Override
     public void setDamage(ItemStack stack, int damage)
     {
-        var modifiedDamage = Mth.clamp(damage, 0, stack.getMaxDamage() - getCriticalDurability());
+        var modifiedDamage = Math.clamp(damage, 0, stack.getMaxDamage() - getCriticalDurability());
         stack.set(DataComponents.DAMAGE, modifiedDamage);
     }
 

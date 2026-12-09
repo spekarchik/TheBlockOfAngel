@@ -91,7 +91,7 @@ public class AngelBlockEntity extends DespawnMonsterBlockEntity<AngelBlockEntity
             setChanged();
         }
 
-        Utils.instance.sound.playSoundByBlock(player, getBlockPos(), SoundEvents.DRIPSTONE_BLOCK_PLACE);
+        Utils.instance.sound.playSoundByBlock(player, getBlockPos(), SoundEvents.DRIPSTONE_BLOCK.placeSound().orElseThrow().value());
 
         return true;
     }

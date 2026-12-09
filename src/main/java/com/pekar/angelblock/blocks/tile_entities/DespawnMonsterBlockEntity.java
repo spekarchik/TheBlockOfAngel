@@ -2,7 +2,7 @@ package com.pekar.angelblock.blocks.tile_entities;
 
 import com.pekar.angelblock.utils.Utils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,7 +47,7 @@ public abstract class DespawnMonsterBlockEntity<T extends BlockEntity> extends B
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries)
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries)
     {
         var tag = new CompoundTag();
         syncModTag(tag);

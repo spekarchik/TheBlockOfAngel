@@ -69,7 +69,7 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
 
     protected final BiConsumer<ServerPlayer, BlockPos> playIceBreakSound = (player, pos) ->
     {
-        player.level().playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS);
+        player.level().playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS);
         player.level().playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS);
     };
 

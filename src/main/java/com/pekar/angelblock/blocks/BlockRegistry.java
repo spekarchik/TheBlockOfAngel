@@ -7,7 +7,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -31,17 +31,17 @@ public class BlockRegistry
     public static final TagKey<Block> MINEABLE_WITH_END_ROD = TagKey.create(Registries.BLOCK, createResourceLocation(Main.MODID, "mineable/end_rod"));
 
     public static final DeferredBlock<Block> CRACKED_ENDSTONE = register("cracked_endstone_block", CrackedBlock::new, ModBlockItemWithHoverText::new,
-            BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.NETHER_BRICKS));
+            BlockBehaviour.Properties.of().strength(0.5f).sound(BlockSoundSets.NETHER_BRICKS));
     public static final DeferredBlock<Block> CRACKED_OBSIDIAN = register("cracked_obsidian_block", CrackedBlock::new, ModBlockItemWithHoverText::new,
-            BlockBehaviour.Properties.of().strength(10f).sound(SoundType.BONE_BLOCK).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().strength(10f).sound(BlockSoundSets.BONE_BLOCK).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> DIAMOND_POWDER_BLOCK = register("diamond_powder_block", Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f).sound(SoundType.SNOW));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f).sound(BlockSoundSets.SNOW));
     public static final DeferredBlock<Block> OBSIDIAN_POWDER_BLOCK = register("obsidian_powder_block", Block::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f));
     public static final DeferredBlock<Block> ENDSTONE_POWDER_BLOCK = register("endstone_powder_block", Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f).sound(SoundType.SNOW));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f).sound(BlockSoundSets.SNOW));
     public static final DeferredBlock<Block> SALTPETER_BLOCK = register("saltpeter_block", Block::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f).sound(SoundType.SNOW));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).strength(0.7f, 9f).sound(BlockSoundSets.SNOW));
     public static final DeferredBlock<Block> DIAMITHIC_MATERIAL_BLOCK = register("diamithic_material_block", Block::new,
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(0.7f, 9f), true);
     public static final DeferredBlock<Block> RENDELITHIC_MATERIAL_BLOCK = register("rendelithic_material_block", Block::new,
@@ -64,14 +64,14 @@ public class BlockRegistry
             BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
                     .strength(10F, 1200F).lightLevel(blockState -> 10));
     public static final DeferredBlock<Block> ANGEL_ROD_BLOCK = registerSkipTab("angel_rod_block", AngelRodBlock::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHTNING_ROD.weathering().unaffected()).strength(0.1F, 1200F).sound(SoundType.COPPER)
+            BlockBehaviour.Properties.ofFullCopy(Blocks.LIGHTNING_ROD.weathering().unaffected()).strength(0.1F, 1200F).sound(BlockSoundSets.COPPER)
                     .lightLevel(state -> 15));
 
     public static final DeferredBlock<Block> GREEN_DIAMOND_ORE = register("green_diamond_ore", GreenDiamondBlock::new, GreenDiamondOreBlockItem::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.DIAMOND_ORE).lightLevel(state -> 6)
                     .instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops());
     public static final DeferredBlock<Block> GUNPOWDER_BLOCK = register("gunpowder_block", GunpowderBlock::new, GunpowderBlockItem::new,
-            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).sound(SoundType.SNOW).strength(0.2F));
+            BlockBehaviour.Properties.ofFullCopy(Blocks.SAND).sound(BlockSoundSets.SNOW).strength(0.2F));
     public static final DeferredBlock<Block> NETHER_BARS = register("nether_bars_block", NetherBarsBlock::new, NetherBarsBlockItem::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BARS).strength(10F, 1200F).requiresCorrectToolForDrops());
 

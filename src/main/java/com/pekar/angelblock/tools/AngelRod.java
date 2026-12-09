@@ -110,7 +110,7 @@ public class AngelRod extends EndRod
                     }
                 }
 
-                utils.sound.playSoundByBlock(player, pos, SoundEvents.STONE_PLACE);
+                utils.sound.playSoundByBlock(player, pos, SoundEvents.STONE.placeSound().orElseThrow().value());
 
                 var itemCount = itemStack.getCount();
                 if (itemCount > 0)

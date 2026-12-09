@@ -12,7 +12,6 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -67,7 +66,7 @@ public abstract class ModSword extends Item implements IModTool
     @Override
     public void setDamage(ItemStack stack, int damage)
     {
-        var modifiedDamage = Mth.clamp(damage, 0, stack.getMaxDamage() - getCriticalDurability());
+        var modifiedDamage = Math.clamp(damage, 0, stack.getMaxDamage() - getCriticalDurability());
         stack.set(DataComponents.DAMAGE, modifiedDamage);
     }
 

@@ -190,7 +190,7 @@ public class Builder extends WorkRod
                 offHandItemStack.setCount(itemCount - 1);
         }
 
-        var soundEvent = placingBlock.defaultBlockState().getSoundType(level, pos, player).getPlaceSound();
+        var soundEvent = placingBlock.defaultBlockState().getSounds(level, pos, player).placeSound().orElseThrow().value();
         utils.sound.playSoundByBlock(player, pos, soundEvent);
 
         return true;

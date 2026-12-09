@@ -128,7 +128,7 @@ public abstract class ModRod extends ModTool implements IModTool
 
                 if (player instanceof ServerPlayer serverPlayer)
                 {
-                    level.playSound(null, pos.above(), SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.playSound(null, pos.above(), SoundEvents.GRASS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 1.0F, 1.0F);
                     CriteriaTriggers.PLACED_BLOCK.trigger(serverPlayer, pos.above(), itemStack);
                 }
             }
