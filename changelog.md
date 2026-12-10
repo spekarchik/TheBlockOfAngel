@@ -2,6 +2,7 @@
 
 ### 🐞 Fixed
 - Fixed a crash that could occur when **Diamite Armor** breaks blocks under the player after falling.
+- Requires NeoForge **26.4.0.6-beta or newer**.
 
 
 ## 📦 Version 3.15.0

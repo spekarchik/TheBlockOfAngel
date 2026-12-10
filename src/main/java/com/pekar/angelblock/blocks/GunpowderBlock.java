@@ -23,7 +23,7 @@ public class GunpowderBlock extends FallingBlock
     }
 
     @Override
-    public int getFireSpreadSpeed(BlockState state, BlockGetter world, BlockPos pos, Direction face)
+    public int getIgniteOdds(BlockState state, BlockGetter world, BlockPos pos, Direction face)
     {
         return 10000;
     }
@@ -73,7 +73,7 @@ public class GunpowderBlock extends FallingBlock
     }
 
     @Override
-    public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction direction)
+    public int getBurnOdds(BlockState state, BlockGetter level, BlockPos pos, Direction direction)
     {
         return 300; // 100%
     }
