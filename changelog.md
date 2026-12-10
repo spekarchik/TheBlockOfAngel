@@ -1,6 +1,7 @@
-## 📦 Version 3.15.0
+## 📦 Version 3.15.1
 
-- Now supports Minecraft 26.4
+### 🐞 Fixed
+- Fixed a crash that could occur when **Diamite Armor** breaks blocks under the player after falling.
 
 
 ## 📦 Version 3.15.0

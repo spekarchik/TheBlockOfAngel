@@ -11,7 +11,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -238,14 +237,14 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
             return;
         }
 
-        var randomSource = RandomSource.create();
+        var randomSource = player.getRandom();
         int heavyArmorSlots = 0;
         for (var slot : utils.player.getArmorInSlots(player))
         {
             if (slot.getItem() instanceof ModHumanoidArmor modArmor && modArmor.getArmorType() == getArmorType())
                 heavyArmorSlots++;
         }
-        int rnd = randomSource.nextInt(chanceToAvoidBreaking);
+        int rnd = chanceToAvoidBreaking == 0 ? 0 : randomSource.nextInt(chanceToAvoidBreaking);
         boolean shouldIceBeBroken = rnd <= heavyArmorSlots * heavyArmorSlots;
         if (doRandomly && !shouldIceBeBroken) return;
 
