@@ -1,3 +1,9 @@
+## 📦 Version 3.15.1
+
+### 🐞 Fixed
+- Fixed a crash that could occur when **Diamite Armor** breaks blocks under the player after falling.
+
+
 ## 📦 Version 3.15.0
 
 ### ✨ New
