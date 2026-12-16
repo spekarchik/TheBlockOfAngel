@@ -168,8 +168,8 @@ public class RendeliteArmorController extends PlayerArmor
     {
         if (player.getPlayerEntity() instanceof ServerPlayer serverPlayer)
         {
-            breakBlockUnderPlayer(serverPlayer, true, isIceTurnIntoWaterPredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 32);
-            breakBlockUnderPlayer(serverPlayer, true, isIceTurnIntoAirPredicate, Blocks.AIR.defaultBlockState(), playIceBreakSound, 32);
+            breakBlockUnderPlayer(serverPlayer, true, isIceTurnIntoWaterPredicate, Blocks.BRITTLE_ICE.defaultBlockState(), playBrittleIceSound, 32);
+            breakBlockUnderPlayer(serverPlayer, true, isIceTurnIntoAirPredicate, Blocks.BRITTLE_ICE.defaultBlockState(), playBrittleIceSound, 32);
         }
     }
 

@@ -33,6 +33,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.function.BiConsumer;
+import java.util.function.Supplier;
 
 abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
 {
@@ -81,6 +82,11 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
     {
         player.level().playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(), SoundSource.BLOCKS);
         player.level().playSound(null, pos, SoundEvents.GENERIC_SPLASH, SoundSource.BLOCKS);
+    };
+
+    protected final BiConsumer<ServerPlayer, BlockPos> playBrittleIceSound = (player, pos) ->
+    {
+        player.level().playSound(null, pos, SoundEvents.BRITTLE_ICE.breakSound().orElseThrow().value(), SoundSource.BLOCKS);
     };
 
     protected final BiConsumer<ServerPlayer, BlockPos> playCrackedBlockBreakSound = (player, pos) ->
@@ -234,6 +240,12 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
             if (detect)
                 creeperDetectedCounter = 0;
         }
+    }
+
+    protected void breakBlockUnderPlayer(ServerPlayer player, boolean doRandomly, TriPredicate<Block, BlockPos, Level> blockUnderPlayer, Supplier<BlockState> stateToTransformFunc, BiConsumer<ServerPlayer, BlockPos> runOnSucceeded, int chanceToAvoidBreaking)
+    {
+        var stateToTransform = stateToTransformFunc.get();
+        breakBlockUnderPlayer(player, doRandomly, blockUnderPlayer, stateToTransform, runOnSucceeded, chanceToAvoidBreaking);
     }
 
     protected void breakBlockUnderPlayer(ServerPlayer player, boolean doRandomly, TriPredicate<Block, BlockPos, Level> blockUnderPlayer, BlockState stateToTransformTo, BiConsumer<ServerPlayer, BlockPos> runOnSucceeded, int chanceToAvoidBreaking)

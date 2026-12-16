@@ -174,9 +174,19 @@ public class DiamiteArmorController extends PlayerArmor
 
         if (player.getPlayerEntity() instanceof ServerPlayer playerEntity)
         {
-            breakBlockUnderPlayer(playerEntity, true, isIceTurnIntoWaterPredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 32);
-            breakBlockUnderPlayer(playerEntity, true, isIceTurnIntoAirPredicate, Blocks.AIR.defaultBlockState(), playIceBreakSound, 32);
-            breakBlockUnderPlayer(playerEntity, true, isCrackedBlockPredicate, Blocks.AIR.defaultBlockState(), playCrackedBlockBreakSound, 32);
+            boolean keepMainOption = playerEntity.getRandom().nextBoolean();
+
+            breakBlockUnderPlayer(playerEntity, true, isIceTurnIntoWaterPredicate,
+                    (keepMainOption ? Blocks.WATER : Blocks.BRITTLE_ICE)::defaultBlockState,
+                    keepMainOption ? playIceBreakSound : playBrittleIceSound,
+                    32);
+
+            breakBlockUnderPlayer(playerEntity, true, isIceTurnIntoAirPredicate,
+                    (keepMainOption ? Blocks.AIR : Blocks.BRITTLE_ICE)::defaultBlockState,
+                    keepMainOption ? playIceBreakSound : playBrittleIceSound,
+                    32);
+
+            breakBlockUnderPlayer(playerEntity, true, isCrackedBlockPredicate, Blocks.AIR.defaultBlockState(), playCrackedBlockBreakSound,32);
         }
     }
 

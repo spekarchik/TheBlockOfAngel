@@ -4,6 +4,8 @@
 - Improved **Diamite and Rendelite Armor** ice-breaking behavior beneath the player:
   - Turns *Ice* into *Water* only when *Water* is directly below and touching *Ice* horizontally.
   - Turns *Ice* into *Air* in all other cases.
+  - For **Diamite Armor**, *Ice* has a 50% chance to turn into *Brittle Ice* instead of breaking immediately.
+  - For **Rendelite Armor**, *Ice* always turns into *Brittle Ice*.
 
 
 ## 📦 Version 3.15.1
