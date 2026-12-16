@@ -2,6 +2,7 @@ package com.pekar.angelblock.utils;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -48,21 +49,27 @@ public class BlockConditions
         return false;
     }
 
+    public boolean isNearBlockHorizontal(Level level, BlockPos pos, Block block)
+    {
+        return level.getBlockState(pos.east()).is(block) || level.getBlockState(pos.west()).is(block)
+                || level.getBlockState(pos.north()).is(block) || level.getBlockState(pos.south()).is(block);
+    }
+
+    public boolean isNearBlockHorizontal(Level level, BlockPos pos, TagKey<Block> tag)
+    {
+        return level.getBlockState(pos.east()).is(tag) || level.getBlockState(pos.west()).is(tag)
+                || level.getBlockState(pos.north()).is(tag) || level.getBlockState(pos.south()).is(tag);
+    }
+
     public boolean isNearWaterHorizontal(Level level, BlockPos pos)
     {
         return level.isWaterAt(pos.east()) || level.isWaterAt(pos.west()) || level.isWaterAt(pos.north())
                 || level.isWaterAt(pos.south());
     }
 
-    public boolean isNearFrostedIceHorizontal(Level level, BlockPos pos)
-    {
-        return level.getBlockState(pos.east()).is(Blocks.FROSTED_ICE) || level.getBlockState(pos.west()).is(Blocks.FROSTED_ICE)
-                || level.getBlockState(pos.north()).is(Blocks.FROSTED_ICE) || level.getBlockState(pos.south()).is(Blocks.FROSTED_ICE);
-    }
-
     public final boolean canSustainSugarCane(Level level, BlockPos pos)
     {
-        if (!isNearWaterHorizontal(level, pos) && !isNearFrostedIceHorizontal(level, pos)) return false;
+        if (!isNearWaterHorizontal(level, pos) && !isNearBlockHorizontal(level, pos, Blocks.FROSTED_ICE)) return false;
 
         var soilBlockState = level.getBlockState(pos);
 
