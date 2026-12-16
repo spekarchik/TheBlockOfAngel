@@ -167,7 +167,10 @@ public class RendeliteArmorController extends PlayerArmor
     public void onHeavyTick()
     {
         if (player.getPlayerEntity() instanceof ServerPlayer serverPlayer)
-            breakBlockUnderPlayer(serverPlayer,true, isIcePredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 32);
+        {
+            breakBlockUnderPlayer(serverPlayer, true, isIceTurnIntoWaterPredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 32);
+            breakBlockUnderPlayer(serverPlayer, true, isIceTurnIntoAirPredicate, Blocks.AIR.defaultBlockState(), playIceBreakSound, 32);
+        }
     }
 
     @Override

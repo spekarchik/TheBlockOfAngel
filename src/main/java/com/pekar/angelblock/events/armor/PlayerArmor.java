@@ -51,10 +51,21 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
     protected static final float EXHAUSTION_INCREMENT = 0.2F;
     protected static final int UNDER_RAIN_REGENERATION_EFFECT_DURATION = 100;
 
-    protected final TriPredicate<Block, BlockPos, Level> isIcePredicate = (block, pos, level) ->
+    protected final TriPredicate<Block, BlockPos, Level> isIceTurnIntoWaterPredicate = (block, pos, level) ->
+    {
+        if (block != Blocks.ICE) return false;
+        var belowBlockState = level.getBlockState(pos.below());
+        return belowBlockState.is(Blocks.WATER) && utils.blocks.conditions.isNearWaterHorizontal(level, pos);
+    };
+
+    protected final TriPredicate<Block, BlockPos, Level> isIceTurnIntoAirPredicate = (block, pos, level) ->
     {
         var belowBlockState = level.getBlockState(pos.below());
-        return block == Blocks.ICE && (belowBlockState.isAir() || utils.blocks.types.isLiquid(belowBlockState.getBlock()));
+        if (block != Blocks.ICE) return false;
+        if (belowBlockState.isAir()) return true;
+        var blockConditions = utils.blocks.conditions;
+
+        return belowBlockState.is(Blocks.WATER) && !blockConditions.isNearWaterHorizontal(level, pos);
     };
 
     protected final TriPredicate<Block, BlockPos, Level> isCrackedBlockPredicate = (block, pos, level) ->
@@ -231,8 +242,8 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
         if (level.isClientSide()) return;
         var posBelow = BlockPos.containing(player.getX(), player.getY() - 0.5, player.getZ());
 
-        var block1 = level.getBlockState(posBelow).getBlock();
-        if (!blockUnderPlayer.test(block1, posBelow, level))
+        var blockBelow = level.getBlockState(posBelow).getBlock();
+        if (!blockUnderPlayer.test(blockBelow, posBelow, level))
         {
             return;
         }
@@ -252,8 +263,8 @@ abstract class PlayerArmor extends ArmorBase implements IPlayerArmor
             for (int z = posBelow.getZ() - 1; z <= posBelow.getZ() + 1; z++)
             {
                 var currentPos = new BlockPos(x, posBelow.getY(), z);
-                block1 = level.getBlockState(currentPos).getBlock();
-                if (blockUnderPlayer.test(block1, currentPos, level))
+                blockBelow = level.getBlockState(currentPos).getBlock();
+                if (blockUnderPlayer.test(blockBelow, currentPos, level))
                 {
                     if (stateToTransformTo.isAir())
                         level.destroyBlock(currentPos, true, player);
