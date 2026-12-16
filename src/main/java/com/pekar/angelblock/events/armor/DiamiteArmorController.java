@@ -156,7 +156,8 @@ public class DiamiteArmorController extends PlayerArmor
 
         if ((event.getEntity() instanceof ServerPlayer playerEntity) && !playerEntity.hasEffect(MobEffects.SLOW_FALLING))
         {
-            breakBlockUnderPlayer(playerEntity, false, isIcePredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 0);
+            breakBlockUnderPlayer(playerEntity, false, isIceTurnIntoWaterPredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 0);
+            breakBlockUnderPlayer(playerEntity, false, isIceTurnIntoAirPredicate, Blocks.AIR.defaultBlockState(), playIceBreakSound, 0);
             breakBlockUnderPlayer(playerEntity, false, isCrackedBlockPredicate, Blocks.AIR.defaultBlockState(), playCrackedBlockBreakSound, 0);
             breakBlockUnderPlayer(playerEntity, true, isNetherrackPredicate, Blocks.AIR.defaultBlockState(), playCrackedBlockBreakSound, 20);
         }
@@ -173,7 +174,8 @@ public class DiamiteArmorController extends PlayerArmor
 
         if (player.getPlayerEntity() instanceof ServerPlayer playerEntity)
         {
-            breakBlockUnderPlayer(playerEntity, true, isIcePredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 32);
+            breakBlockUnderPlayer(playerEntity, true, isIceTurnIntoWaterPredicate, Blocks.WATER.defaultBlockState(), playIceBreakSound, 32);
+            breakBlockUnderPlayer(playerEntity, true, isIceTurnIntoAirPredicate, Blocks.AIR.defaultBlockState(), playIceBreakSound, 32);
             breakBlockUnderPlayer(playerEntity, true, isCrackedBlockPredicate, Blocks.AIR.defaultBlockState(), playCrackedBlockBreakSound, 32);
         }
     }
