@@ -1,3 +1,11 @@
+## 📦 Version 3.15.2
+
+### 📝 Improvements
+- Improved **Diamite and Rendelite Armor** ice-breaking behavior beneath the player:
+  - Turns *Ice* into *Water* only when *Water* is directly below and touching *Ice* horizontally.
+  - Turns *Ice* into *Air* in all other cases.
+
+
 ## 📦 Version 3.15.1
 
 ### 🐞 Fixed
