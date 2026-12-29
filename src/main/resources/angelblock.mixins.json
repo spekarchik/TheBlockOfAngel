@@ -13,7 +13,9 @@
     "SmithingMenuMixin",
     "VillagerAncientScrollMixin"
   ],
-  "client": [],
+  "client": [
+    "WidgetTooltipHolderMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
